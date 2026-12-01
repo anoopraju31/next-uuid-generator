@@ -107,24 +107,24 @@ const GenerateSingleUUID: FC = () => {
     <section
       id="single-uuid-section"
       aria-labelledby="single-uuid-heading"
-      className="w-full rounded-2xl border border-[#2b2a24] bg-[#161613] p-6 sm:p-8"
+      className="w-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8"
     >
       {/* Section Header */}
       <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-        <h2 id="single-uuid-heading" className="text-xl font-semibold tracking-tight text-[#f4f2eb]">
+        <h2 id="single-uuid-heading" className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
           Single UUID
         </h2>
 
-        <div className="hidden items-center gap-2 text-xs text-[#8d897c] lg:flex">
+        <div className="hidden items-center gap-2 text-xs text-[var(--text-muted)] lg:flex">
           <span>Shortcuts:</span>
-          <kbd className="rounded border border-[#3e3c32] bg-[#1d1c17] px-1.5 py-0.5 font-mono text-[11px] text-[#f4f2eb]">
+          <kbd className="rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-primary)]">
             Space
           </kbd>
           <span>new</span>
-          <span aria-hidden="true" className="text-[#3e3c32]">
+          <span aria-hidden="true" className="text-[var(--border-strong)]">
             ·
           </span>
-          <kbd className="rounded border border-[#3e3c32] bg-[#1d1c17] px-1.5 py-0.5 font-mono text-[11px] text-[#f4f2eb]">
+          <kbd className="rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-primary)]">
             C
           </kbd>
           <span>copy</span>
@@ -132,7 +132,7 @@ const GenerateSingleUUID: FC = () => {
       </div>
 
       {/* Focal UUID Output */}
-      <div className="mt-6 flex flex-col items-stretch justify-between gap-4 rounded-xl border border-[#2b2a24] bg-[#1d1c17] p-4 sm:p-6 lg:flex-row lg:items-center">
+      <div className="mt-6 flex flex-col items-stretch justify-between gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 sm:p-6 lg:flex-row lg:items-center">
         <div
           role="button"
           tabIndex={0}
@@ -145,7 +145,7 @@ const GenerateSingleUUID: FC = () => {
           }}
           aria-label="Generated UUID. Click or press Enter to copy to clipboard"
           title="Click or press Enter to copy"
-          className="flex-1 cursor-pointer overflow-x-auto py-1 font-mono text-xl font-semibold tracking-tight text-[#f4f2eb] tabular-nums transition-colors select-all hover:text-[#f5c518] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c518] sm:text-2xl md:text-[1.65rem]"
+          className="flex-1 cursor-pointer overflow-x-auto py-1 font-mono text-xl font-semibold tracking-tight text-[var(--text-primary)] tabular-nums transition-colors select-all hover:text-[var(--accent-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-text)] sm:text-2xl md:text-[1.65rem]"
         >
           <span aria-live="polite" className="break-all">
             {formattedValue || 'Generating...'}
@@ -160,8 +160,8 @@ const GenerateSingleUUID: FC = () => {
             aria-label={copied ? 'UUID copied to clipboard' : 'Copy UUID to clipboard'}
             className={`flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors duration-150 active:scale-[0.98] ${
               copied
-                ? 'bg-[#34d399] text-[#091811]'
-                : 'bg-[#f5c518] text-[#11110e] hover:bg-[#ffd43b]'
+                ? 'bg-[var(--btn-copied-bg)] text-[var(--btn-copied-ink)]'
+                : 'bg-[var(--accent-yellow)] text-[var(--accent-ink)] hover:bg-[var(--accent-yellow-hover)]'
             }`}
           >
             {copied ? (
@@ -178,7 +178,7 @@ const GenerateSingleUUID: FC = () => {
             onClick={() => handleGenerate()}
             aria-label="Regenerate UUID (Shortcut: Space or R)"
             title="Generate another UUID (Space or R)"
-            className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#3e3c32] bg-[#22211b] px-4 py-2.5 text-sm font-medium text-[#f4f2eb] transition-colors duration-150 hover:border-[#595547] hover:bg-[#2a2820] active:scale-[0.98]"
+            className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--btn-secondary-bg)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--btn-secondary-hover)] active:scale-[0.98]"
           >
             <RefreshCw
               aria-hidden="true"
@@ -191,7 +191,7 @@ const GenerateSingleUUID: FC = () => {
 
       {/* Version Selector */}
       <div className="mt-7">
-        <span id="version-label-single" className="text-xs font-medium text-[#a8a496]">
+        <span id="version-label-single" className="text-xs font-medium text-[var(--text-secondary)]">
           Version
         </span>
         <div
@@ -211,14 +211,18 @@ const GenerateSingleUUID: FC = () => {
                 onClick={() => handleVersionChange(opt.id)}
                 className={`flex cursor-pointer flex-col items-start rounded-lg border px-3.5 py-3 text-left transition-colors duration-150 ${
                   isSelected
-                    ? 'border-[#f5c518] bg-[#f5c518]/10 text-[#f4f2eb]'
-                    : 'border-[#2b2a24] bg-[#12120f] text-[#a8a496] hover:border-[#3e3c32] hover:text-[#f4f2eb]'
+                    ? 'border-[var(--accent-yellow)] bg-[var(--accent-soft-bg)] text-[var(--text-primary)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-inset)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                <span className={`text-sm font-semibold ${isSelected ? 'text-[#f5c518]' : 'text-[#f4f2eb]'}`}>
+                <span
+                  className={`text-sm font-semibold ${
+                    isSelected ? 'text-[var(--accent-text)]' : 'text-[var(--text-primary)]'
+                  }`}
+                >
                   {opt.label}
                 </span>
-                <span className="mt-0.5 text-xs text-[#a8a496]">{opt.desc}</span>
+                <span className="mt-0.5 text-xs text-[var(--text-secondary)]">{opt.desc}</span>
               </button>
             );
           })}
@@ -226,8 +230,8 @@ const GenerateSingleUUID: FC = () => {
       </div>
 
       {/* Format Controls */}
-      <div className="mt-7 border-t border-[#2b2a24] pt-6">
-        <span id="single-format-options-title" className="text-xs font-medium text-[#a8a496]">
+      <div className="mt-7 border-t border-[var(--border-hairline)] pt-6">
+        <span id="single-format-options-title" className="text-xs font-medium text-[var(--text-secondary)]">
           Formatting
         </span>
 
@@ -238,13 +242,13 @@ const GenerateSingleUUID: FC = () => {
         >
           {/* Hyphens */}
           <div className="flex items-center gap-2.5">
-            <span id="hyphen-label-single" className="text-xs text-[#a8a496]">
+            <span id="hyphen-label-single" className="text-xs text-[var(--text-secondary)]">
               Hyphens
             </span>
             <div
               role="group"
               aria-labelledby="hyphen-label-single"
-              className="inline-flex rounded-lg border border-[#2b2a24] bg-[#12120f] p-0.5"
+              className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-0.5"
             >
               <button
                 type="button"
@@ -252,7 +256,9 @@ const GenerateSingleUUID: FC = () => {
                 aria-pressed={hasHyphens}
                 aria-label="Include hyphens in UUID"
                 className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-                  hasHyphens ? 'bg-[#f5c518] font-semibold text-[#11110e]' : 'text-[#a8a496] hover:text-[#f4f2eb]'
+                  hasHyphens
+                    ? 'bg-[var(--accent-yellow)] font-semibold text-[var(--accent-ink)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 Yes
@@ -263,7 +269,9 @@ const GenerateSingleUUID: FC = () => {
                 aria-pressed={!hasHyphens}
                 aria-label="Remove hyphens from UUID"
                 className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-                  !hasHyphens ? 'bg-[#f5c518] font-semibold text-[#11110e]' : 'text-[#a8a496] hover:text-[#f4f2eb]'
+                  !hasHyphens
+                    ? 'bg-[var(--accent-yellow)] font-semibold text-[var(--accent-ink)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 No
@@ -273,13 +281,13 @@ const GenerateSingleUUID: FC = () => {
 
           {/* Casing */}
           <div className="flex items-center gap-2.5">
-            <span id="casing-label-single" className="text-xs text-[#a8a496]">
+            <span id="casing-label-single" className="text-xs text-[var(--text-secondary)]">
               Casing
             </span>
             <div
               role="group"
               aria-labelledby="casing-label-single"
-              className="inline-flex rounded-lg border border-[#2b2a24] bg-[#12120f] p-0.5"
+              className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-0.5"
             >
               <button
                 type="button"
@@ -288,8 +296,8 @@ const GenerateSingleUUID: FC = () => {
                 aria-label="Lowercase hexadecimal format"
                 className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                   caseType === 'lower'
-                    ? 'bg-[#f5c518] font-semibold text-[#11110e]'
-                    : 'text-[#a8a496] hover:text-[#f4f2eb]'
+                    ? 'bg-[var(--accent-yellow)] font-semibold text-[var(--accent-ink)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 lower
@@ -301,8 +309,8 @@ const GenerateSingleUUID: FC = () => {
                 aria-label="Uppercase hexadecimal format"
                 className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                   caseType === 'upper'
-                    ? 'bg-[#f5c518] font-semibold text-[#11110e]'
-                    : 'text-[#a8a496] hover:text-[#f4f2eb]'
+                    ? 'bg-[var(--accent-yellow)] font-semibold text-[var(--accent-ink)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 UPPER
@@ -312,7 +320,7 @@ const GenerateSingleUUID: FC = () => {
 
           {/* Enclosure */}
           <div className="flex items-center gap-2.5">
-            <span id="enclosure-label-single" className="text-xs text-[#a8a496]">
+            <span id="enclosure-label-single" className="text-xs text-[var(--text-secondary)]">
               Enclosure
             </span>
             <div role="group" aria-labelledby="enclosure-label-single" className="flex flex-wrap items-center gap-1.5">
@@ -325,8 +333,8 @@ const GenerateSingleUUID: FC = () => {
                   aria-label={`Enclosure format: ${enc.label}`}
                   className={`cursor-pointer rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
                     enclosure === enc.id
-                      ? 'border-[#f5c518] bg-[#f5c518]/15 text-[#f5c518]'
-                      : 'border-[#2b2a24] bg-[#12120f] text-[#a8a496] hover:border-[#3e3c32] hover:text-[#f4f2eb]'
+                      ? 'border-[var(--accent-yellow)] bg-[var(--accent-soft-bg)] text-[var(--accent-text)]'
+                      : 'border-[var(--border-hairline)] bg-[var(--bg-inset)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {enc.label}
@@ -338,25 +346,25 @@ const GenerateSingleUUID: FC = () => {
       </div>
 
       {/* Flat Metadata Strip */}
-      <div className="mt-7 border-t border-[#2b2a24] pt-6">
+      <div className="mt-7 border-t border-[var(--border-hairline)] pt-6">
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <span className="text-xs text-[#8d897c]">Specification</span>
-            <p className="mt-1 text-sm font-medium text-[#f4f2eb]">
+            <span className="text-xs text-[var(--text-muted)]">Specification</span>
+            <p className="mt-1 text-sm font-medium text-[var(--text-primary)]">
               {inspection.isValid ? inspection.versionName : '—'}
             </p>
           </div>
 
           <div>
-            <span className="text-xs text-[#8d897c]">Variant</span>
-            <p className="mt-1 text-sm font-medium text-[#f4f2eb]">
+            <span className="text-xs text-[var(--text-muted)]">Variant</span>
+            <p className="mt-1 text-sm font-medium text-[var(--text-primary)]">
               {inspection.isValid ? inspection.variant : '—'}
             </p>
           </div>
 
           <div>
-            <span className="text-xs text-[#8d897c]">Entropy / Nature</span>
-            <p className="mt-1 text-sm font-medium text-[#f4f2eb] tabular-nums">
+            <span className="text-xs text-[var(--text-muted)]">Entropy / Nature</span>
+            <p className="mt-1 text-sm font-medium text-[var(--text-primary)] tabular-nums">
               {!inspection.isValid
                 ? '—'
                 : inspection.entropyBits
@@ -368,7 +376,7 @@ const GenerateSingleUUID: FC = () => {
           </div>
 
           <div>
-            <span className="text-xs text-[#8d897c]">
+            <span className="text-xs text-[var(--text-muted)]">
               {inspection.isValid && inspection.decodedTimestamp
                 ? 'Embedded Timestamp'
                 : inspection.isValid && inspection.version === 0
@@ -376,7 +384,7 @@ const GenerateSingleUUID: FC = () => {
                   : 'Collision Odds'}
             </span>
             <p
-              className="mt-1 truncate text-sm font-medium text-[#f5c518] tabular-nums"
+              className="mt-1 truncate text-sm font-medium text-[var(--accent-text)] tabular-nums"
               title={
                 inspection.isValid
                   ? inspection.decodedTimestamp ||
@@ -400,7 +408,7 @@ const GenerateSingleUUID: FC = () => {
           </div>
         </div>
 
-        <p className="mt-4 max-w-[70ch] text-xs leading-relaxed text-[#a8a496]">
+        <p className="mt-4 max-w-[70ch] text-xs leading-relaxed text-[var(--text-secondary)]">
           {inspection.isValid ? inspection.explanation : 'Generating local UUID metadata...'}
         </p>
       </div>

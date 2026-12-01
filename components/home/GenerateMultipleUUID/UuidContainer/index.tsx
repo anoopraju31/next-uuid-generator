@@ -15,9 +15,9 @@ const UuidContainer: FC<Props> = ({ uuids, copiedIndices, handleCopy, filteredIn
 
   if (displayIndices.length === 0) {
     return (
-      <div className="flex w-full flex-col items-center justify-center rounded-xl border border-dashed border-[#3e3c32] bg-[#12120f] py-10 text-center">
-        <p className="text-sm font-medium text-[#f4f2eb]">No UUIDs match your search filter.</p>
-        <p className="mt-1 text-xs text-[#a8a496]">Try clearing or adjusting the search term above.</p>
+      <div className="flex w-full flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-inset)] py-10 text-center">
+        <p className="text-sm font-medium text-[var(--text-primary)]">No UUIDs match your search filter.</p>
+        <p className="mt-1 text-xs text-[var(--text-secondary)]">Try clearing or adjusting the search term above.</p>
       </div>
     );
   }
@@ -28,7 +28,7 @@ const UuidContainer: FC<Props> = ({ uuids, copiedIndices, handleCopy, filteredIn
         tabIndex={0}
         role="region"
         aria-label="Generated UUIDs list"
-        className="max-h-112 overflow-y-auto rounded-xl pr-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c518]"
+        className="max-h-112 overflow-y-auto rounded-xl pr-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-text)]"
       >
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {displayIndices.map((origIndex) => {
@@ -38,9 +38,9 @@ const UuidContainer: FC<Props> = ({ uuids, copiedIndices, handleCopy, filteredIn
             return (
               <div
                 key={`${origIndex}-${uuid}`}
-                className="group flex items-center justify-between gap-2.5 rounded-lg border border-[#2b2a24] bg-[#1d1c17] px-3 py-2.5 transition-colors duration-150 hover:border-[#f5c518]/50"
+                className="group flex items-center justify-between gap-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3 py-2.5 transition-colors duration-150 hover:border-[var(--accent-border-soft)]"
               >
-                <span className="shrink-0 font-mono text-[11px] font-medium text-[#8d897c] tabular-nums">
+                <span className="shrink-0 font-mono text-[11px] font-medium text-[var(--text-muted)] tabular-nums">
                   {String(origIndex + 1).padStart(2, '0')}
                 </span>
 
@@ -56,7 +56,7 @@ const UuidContainer: FC<Props> = ({ uuids, copiedIndices, handleCopy, filteredIn
                   }}
                   aria-label={`UUID #${origIndex + 1}: ${uuid}. Click or press Enter to copy`}
                   title="Click or press Enter to copy"
-                  className="flex-1 cursor-pointer truncate font-mono text-xs text-[#f4f2eb] transition-colors select-all group-hover:text-[#f5c518] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#f5c518]"
+                  className="flex-1 cursor-pointer truncate font-mono text-xs text-[var(--text-primary)] transition-colors select-all group-hover:text-[var(--accent-text)] focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-text)]"
                 >
                   {uuid}
                 </div>
@@ -69,8 +69,8 @@ const UuidContainer: FC<Props> = ({ uuids, copiedIndices, handleCopy, filteredIn
                   title={`Copy UUID #${origIndex + 1}`}
                   className={`flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md border transition-colors duration-150 ${
                     isCopied
-                      ? 'border-[#34d399]/50 bg-[#34d399]/15 text-[#34d399]'
-                      : 'border-[#2b2a24] bg-[#161613] text-[#a8a496] hover:border-[#3e3c32] hover:text-[#f4f2eb]'
+                      ? 'border-[var(--semantic-success-border)] bg-[var(--semantic-success-soft)] text-[var(--semantic-success)]'
+                      : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {isCopied ? (

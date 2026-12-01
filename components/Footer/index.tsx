@@ -3,18 +3,18 @@ import { Heart } from 'lucide-react';
 
 const Footer: FC = () => {
   return (
-    <footer className="mt-16 border-t border-[#2b2a24] bg-[#0e0e0c] px-4 py-8 sm:px-6 md:px-8">
-      <div className="mx-auto flex max-w-4xl items-center justify-center text-xs text-[#a8a496]">
+    <footer className="mt-16 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-8 sm:px-6 md:px-8">
+      <div className="mx-auto flex max-w-4xl items-center justify-center text-xs text-[var(--text-secondary)]">
         <div className="flex items-center gap-1.5">
           <span>Crafted with</span>
-          <Heart aria-hidden="true" className="inline h-3.5 w-3.5 fill-[#f5c518] text-[#f5c518]" />
+          <Heart aria-hidden="true" className="inline h-3.5 w-3.5 fill-[var(--accent-yellow)] text-[var(--accent-text)]" />
           <span>by</span>
           <a
             href="https://anoopraju.xyz/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Anoop Raju's website (opens in a new tab)"
-            className="font-medium text-[#f4f2eb] underline decoration-[#3e3c32] underline-offset-4 transition-colors hover:text-[#f5c518] hover:decoration-[#f5c518]"
+            className="font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--accent-text)] hover:decoration-[var(--accent-text)]"
           >
             Anoop Raju
           </a>

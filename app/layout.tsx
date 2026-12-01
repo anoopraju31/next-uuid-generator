@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import type { FC, ReactNode } from 'react';
-import { Toaster } from 'sonner';
 
 import Footer from '@/components/Footer';
+import { ThemeProvider } from '@/components/ThemeProvider';
 
 import './globals.css';
 
@@ -13,28 +13,37 @@ export const metadata: Metadata = {
   keywords: ['UUID generator', 'UUID v4', 'UUID v7', 'GUID generator', 'online UUID', 'bulk UUID generator'],
 };
 
+const THEME_INIT_SCRIPT = `(() => {
+  try {
+    const stored = localStorage.getItem('uuid-generator-theme');
+    const theme =
+      stored === 'light' || stored === 'dark'
+        ? stored
+        : window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+          ? 'light'
+          : 'dark';
+    const root = document.documentElement;
+    root.classList.remove('light', 'dark');
+    root.classList.add(theme);
+    root.style.colorScheme = theme;
+  } catch (e) {}
+})();`;
+
 type RootLayoutProps = Readonly<{
   children: ReactNode;
 }>;
 
 const RootLayout: FC<RootLayoutProps> = ({ children }) => {
   return (
-    <html lang="en" className="dark">
-      <body className="flex min-h-screen flex-col justify-between bg-[#0e0e0c] text-[#f4f2eb] antialiased selection:bg-[#f5c518] selection:text-[#11110e]">
-        {children}
-        <Footer />
-        <Toaster
-          position="bottom-right"
-          theme="dark"
-          closeButton
-          toastOptions={{
-            style: {
-              background: '#1d1c17',
-              border: '1px solid #3e3c32',
-              color: '#f4f2eb',
-            },
-          }}
-        />
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="flex min-h-screen flex-col justify-between bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased selection:bg-[var(--accent-yellow)] selection:text-[var(--accent-ink)]">
+        <ThemeProvider>
+          {children}
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

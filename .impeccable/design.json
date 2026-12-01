@@ -1,0 +1,697 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T02:58:00Z",
+  "title": "Design System: UUID Generator",
+  "extensions": {
+    "colorMeta": {
+      "accent-yellow-light": {
+        "role": "primary",
+        "displayName": "Signal Yellow (Light)",
+        "canonical": "#eab308",
+        "tonalRamp": [
+          "oklch(22% 0.04 88)",
+          "oklch(34% 0.08 88)",
+          "oklch(48% 0.12 88)",
+          "oklch(62% 0.15 88)",
+          "oklch(75% 0.16 88)",
+          "oklch(80% 0.16 88)",
+          "oklch(89% 0.11 88)",
+          "oklch(96% 0.04 88)"
+        ]
+      },
+      "accent-yellow-dark": {
+        "role": "primary",
+        "displayName": "Signal Yellow (Dark)",
+        "canonical": "#f5c518",
+        "tonalRamp": [
+          "oklch(22% 0.04 90)",
+          "oklch(34% 0.08 90)",
+          "oklch(48% 0.12 90)",
+          "oklch(62% 0.15 90)",
+          "oklch(75% 0.17 90)",
+          "oklch(83% 0.17 90)",
+          "oklch(90% 0.12 90)",
+          "oklch(96% 0.04 90)"
+        ]
+      },
+      "accent-yellow-hover-dark": {
+        "role": "primary",
+        "displayName": "Signal Yellow Hover (Dark)",
+        "canonical": "#ffd43b",
+        "tonalRamp": [
+          "oklch(22% 0.04 92)",
+          "oklch(35% 0.08 92)",
+          "oklch(50% 0.12 92)",
+          "oklch(65% 0.15 92)",
+          "oklch(78% 0.16 92)",
+          "oklch(88% 0.17 92)",
+          "oklch(93% 0.10 92)",
+          "oklch(97% 0.04 92)"
+        ]
+      },
+      "accent-text-light": {
+        "role": "primary",
+        "displayName": "Accessible Amber Text (Light)",
+        "canonical": "#8f6500",
+        "tonalRamp": [
+          "oklch(20% 0.04 82)",
+          "oklch(32% 0.07 82)",
+          "oklch(45% 0.10 82)",
+          "oklch(53% 0.12 82)",
+          "oklch(66% 0.12 82)",
+          "oklch(78% 0.10 82)",
+          "oklch(88% 0.06 82)",
+          "oklch(96% 0.02 82)"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Signal Ink",
+        "canonical": "#11110e",
+        "tonalRamp": [
+          "oklch(15% 0.005 95)",
+          "oklch(18% 0.006 95)",
+          "oklch(28% 0.008 95)",
+          "oklch(42% 0.010 95)",
+          "oklch(58% 0.010 95)",
+          "oklch(72% 0.008 95)",
+          "oklch(85% 0.006 95)",
+          "oklch(95% 0.003 95)"
+        ]
+      },
+      "bg-canvas-light": {
+        "role": "neutral",
+        "displayName": "Warm Paper Canvas (Light)",
+        "canonical": "#f7f5ef",
+        "tonalRamp": [
+          "oklch(18% 0.006 92)",
+          "oklch(30% 0.008 92)",
+          "oklch(44% 0.010 92)",
+          "oklch(58% 0.010 92)",
+          "oklch(72% 0.010 92)",
+          "oklch(84% 0.009 92)",
+          "oklch(93% 0.008 92)",
+          "oklch(97% 0.007 92)"
+        ]
+      },
+      "bg-canvas-dark": {
+        "role": "neutral",
+        "displayName": "Obsidian Canvas (Dark)",
+        "canonical": "#0e0e0c",
+        "tonalRamp": [
+          "oklch(15% 0.004 95)",
+          "oklch(22% 0.006 95)",
+          "oklch(34% 0.008 95)",
+          "oklch(48% 0.009 95)",
+          "oklch(62% 0.009 95)",
+          "oklch(75% 0.007 95)",
+          "oklch(86% 0.005 95)",
+          "oklch(95% 0.003 95)"
+        ]
+      },
+      "bg-inset-light": {
+        "role": "neutral",
+        "displayName": "Sandstone Well (Light)",
+        "canonical": "#eae6da",
+        "tonalRamp": [
+          "oklch(18% 0.008 90)",
+          "oklch(30% 0.010 90)",
+          "oklch(44% 0.012 90)",
+          "oklch(58% 0.014 90)",
+          "oklch(72% 0.014 90)",
+          "oklch(84% 0.014 90)",
+          "oklch(92% 0.014 90)",
+          "oklch(96% 0.006 90)"
+        ]
+      },
+      "bg-inset-dark": {
+        "role": "neutral",
+        "displayName": "Charcoal Well (Dark)",
+        "canonical": "#12120f",
+        "tonalRamp": [
+          "oklch(16% 0.005 95)",
+          "oklch(24% 0.006 95)",
+          "oklch(36% 0.008 95)",
+          "oklch(50% 0.009 95)",
+          "oklch(64% 0.009 95)",
+          "oklch(77% 0.007 95)",
+          "oklch(87% 0.005 95)",
+          "oklch(95% 0.003 95)"
+        ]
+      },
+      "bg-surface-light": {
+        "role": "neutral",
+        "displayName": "Pure Paper Surface (Light)",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(18% 0.002 95)",
+          "oklch(30% 0.002 95)",
+          "oklch(44% 0.002 95)",
+          "oklch(58% 0.002 95)",
+          "oklch(72% 0.002 95)",
+          "oklch(84% 0.002 95)",
+          "oklch(93% 0.001 95)",
+          "oklch(99% 0.000 95)"
+        ]
+      },
+      "bg-surface-dark": {
+        "role": "neutral",
+        "displayName": "Workbench Surface (Dark)",
+        "canonical": "#161613",
+        "tonalRamp": [
+          "oklch(18% 0.006 95)",
+          "oklch(26% 0.008 95)",
+          "oklch(38% 0.009 95)",
+          "oklch(52% 0.010 95)",
+          "oklch(66% 0.009 95)",
+          "oklch(78% 0.007 95)",
+          "oklch(88% 0.005 95)",
+          "oklch(95% 0.003 95)"
+        ]
+      },
+      "bg-elevated-light": {
+        "role": "neutral",
+        "displayName": "Warm Alabaster (Light)",
+        "canonical": "#f2efe6",
+        "tonalRamp": [
+          "oklch(18% 0.007 90)",
+          "oklch(30% 0.009 90)",
+          "oklch(44% 0.011 90)",
+          "oklch(58% 0.012 90)",
+          "oklch(72% 0.012 90)",
+          "oklch(84% 0.011 90)",
+          "oklch(94% 0.010 90)",
+          "oklch(97% 0.006 90)"
+        ]
+      },
+      "bg-elevated-dark": {
+        "role": "neutral",
+        "displayName": "Elevated Slate (Dark)",
+        "canonical": "#1d1c17",
+        "tonalRamp": [
+          "oklch(21% 0.008 92)",
+          "oklch(29% 0.010 92)",
+          "oklch(41% 0.011 92)",
+          "oklch(54% 0.011 92)",
+          "oklch(67% 0.010 92)",
+          "oklch(79% 0.008 92)",
+          "oklch(89% 0.005 92)",
+          "oklch(96% 0.003 92)"
+        ]
+      },
+      "btn-secondary-bg-dark": {
+        "role": "neutral",
+        "displayName": "Secondary Control (Dark)",
+        "canonical": "#22211b",
+        "tonalRamp": [
+          "oklch(23% 0.009 92)",
+          "oklch(31% 0.011 92)",
+          "oklch(43% 0.012 92)",
+          "oklch(56% 0.012 92)",
+          "oklch(69% 0.010 92)",
+          "oklch(80% 0.008 92)",
+          "oklch(90% 0.005 92)",
+          "oklch(96% 0.003 92)"
+        ]
+      },
+      "btn-secondary-hover-light": {
+        "role": "neutral",
+        "displayName": "Secondary Control Hover (Light)",
+        "canonical": "#e6e1d4",
+        "tonalRamp": [
+          "oklch(18% 0.009 90)",
+          "oklch(30% 0.012 90)",
+          "oklch(44% 0.014 90)",
+          "oklch(58% 0.016 90)",
+          "oklch(72% 0.016 90)",
+          "oklch(83% 0.016 90)",
+          "oklch(90% 0.016 90)",
+          "oklch(96% 0.006 90)"
+        ]
+      },
+      "btn-secondary-hover-dark": {
+        "role": "neutral",
+        "displayName": "Secondary Control Hover (Dark)",
+        "canonical": "#2a2820",
+        "tonalRamp": [
+          "oklch(25% 0.010 90)",
+          "oklch(34% 0.012 90)",
+          "oklch(46% 0.013 90)",
+          "oklch(58% 0.013 90)",
+          "oklch(71% 0.011 90)",
+          "oklch(82% 0.008 90)",
+          "oklch(90% 0.005 90)",
+          "oklch(96% 0.003 90)"
+        ]
+      },
+      "border-hairline-light": {
+        "role": "neutral",
+        "displayName": "Hairline Border (Light)",
+        "canonical": "#e2ddd0",
+        "tonalRamp": [
+          "oklch(18% 0.009 90)",
+          "oklch(30% 0.012 90)",
+          "oklch(44% 0.014 90)",
+          "oklch(58% 0.015 90)",
+          "oklch(71% 0.015 90)",
+          "oklch(82% 0.015 90)",
+          "oklch(89% 0.015 90)",
+          "oklch(96% 0.005 90)"
+        ]
+      },
+      "border-hairline-dark": {
+        "role": "neutral",
+        "displayName": "Hairline Border (Dark)",
+        "canonical": "#2b2a24",
+        "tonalRamp": [
+          "oklch(26% 0.008 92)",
+          "oklch(35% 0.010 92)",
+          "oklch(47% 0.011 92)",
+          "oklch(59% 0.011 92)",
+          "oklch(71% 0.010 92)",
+          "oklch(82% 0.008 92)",
+          "oklch(90% 0.005 92)",
+          "oklch(96% 0.003 92)"
+        ]
+      },
+      "border-strong-light": {
+        "role": "neutral",
+        "displayName": "Strong Border (Light)",
+        "canonical": "#cdc6b4",
+        "tonalRamp": [
+          "oklch(18% 0.011 88)",
+          "oklch(30% 0.015 88)",
+          "oklch(44% 0.018 88)",
+          "oklch(58% 0.020 88)",
+          "oklch(70% 0.020 88)",
+          "oklch(82% 0.020 88)",
+          "oklch(90% 0.012 88)",
+          "oklch(96% 0.005 88)"
+        ]
+      },
+      "border-strong-dark": {
+        "role": "neutral",
+        "displayName": "Strong Border (Dark)",
+        "canonical": "#3e3c32",
+        "tonalRamp": [
+          "oklch(22% 0.010 90)",
+          "oklch(35% 0.013 90)",
+          "oklch(47% 0.014 90)",
+          "oklch(60% 0.014 90)",
+          "oklch(72% 0.012 90)",
+          "oklch(82% 0.009 90)",
+          "oklch(90% 0.006 90)",
+          "oklch(96% 0.003 90)"
+        ]
+      },
+      "text-primary-light": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink (Light)",
+        "canonical": "#161512",
+        "tonalRamp": [
+          "oklch(18% 0.006 90)",
+          "oklch(28% 0.008 90)",
+          "oklch(42% 0.010 90)",
+          "oklch(56% 0.010 90)",
+          "oklch(70% 0.009 90)",
+          "oklch(82% 0.007 90)",
+          "oklch(90% 0.005 90)",
+          "oklch(96% 0.003 90)"
+        ]
+      },
+      "text-primary-dark": {
+        "role": "neutral",
+        "displayName": "Warm Bone (Dark)",
+        "canonical": "#f4f2eb",
+        "tonalRamp": [
+          "oklch(18% 0.008 92)",
+          "oklch(30% 0.010 92)",
+          "oklch(44% 0.012 92)",
+          "oklch(58% 0.012 92)",
+          "oklch(72% 0.011 92)",
+          "oklch(84% 0.010 92)",
+          "oklch(92% 0.010 92)",
+          "oklch(96% 0.009 92)"
+        ]
+      },
+      "text-secondary-light": {
+        "role": "neutral",
+        "displayName": "Warm Umber (Light)",
+        "canonical": "#545045",
+        "tonalRamp": [
+          "oklch(18% 0.010 88)",
+          "oklch(30% 0.014 88)",
+          "oklch(43% 0.017 88)",
+          "oklch(56% 0.017 88)",
+          "oklch(69% 0.014 88)",
+          "oklch(81% 0.010 88)",
+          "oklch(90% 0.006 88)",
+          "oklch(96% 0.003 88)"
+        ]
+      },
+      "text-secondary-dark": {
+        "role": "neutral",
+        "displayName": "Warm Stone (Dark)",
+        "canonical": "#a8a496",
+        "tonalRamp": [
+          "oklch(18% 0.009 90)",
+          "oklch(30% 0.013 90)",
+          "oklch(44% 0.016 90)",
+          "oklch(58% 0.018 90)",
+          "oklch(71% 0.018 90)",
+          "oklch(82% 0.013 90)",
+          "oklch(90% 0.008 90)",
+          "oklch(96% 0.004 90)"
+        ]
+      },
+      "text-muted-light": {
+        "role": "neutral",
+        "displayName": "Muted Umber (Light)",
+        "canonical": "#696456",
+        "tonalRamp": [
+          "oklch(18% 0.010 88)",
+          "oklch(32% 0.014 88)",
+          "oklch(50% 0.018 88)",
+          "oklch(62% 0.017 88)",
+          "oklch(74% 0.014 88)",
+          "oklch(84% 0.010 88)",
+          "oklch(91% 0.006 88)",
+          "oklch(96% 0.003 88)"
+        ]
+      },
+      "text-muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted Stone (Dark)",
+        "canonical": "#8d897c",
+        "tonalRamp": [
+          "oklch(18% 0.009 90)",
+          "oklch(30% 0.013 90)",
+          "oklch(46% 0.016 90)",
+          "oklch(62% 0.017 90)",
+          "oklch(73% 0.015 90)",
+          "oklch(83% 0.011 90)",
+          "oklch(91% 0.007 90)",
+          "oklch(96% 0.004 90)"
+        ]
+      },
+      "semantic-success-light": {
+        "role": "semantic",
+        "displayName": "Validation Emerald (Light)",
+        "canonical": "#047857",
+        "tonalRamp": [
+          "oklch(20% 0.04 164)",
+          "oklch(34% 0.08 164)",
+          "oklch(50% 0.12 164)",
+          "oklch(62% 0.14 164)",
+          "oklch(74% 0.13 164)",
+          "oklch(84% 0.09 164)",
+          "oklch(91% 0.05 164)",
+          "oklch(96% 0.02 164)"
+        ]
+      },
+      "semantic-success-dark": {
+        "role": "semantic",
+        "displayName": "Validation Emerald (Dark)",
+        "canonical": "#34d399",
+        "tonalRamp": [
+          "oklch(20% 0.04 162)",
+          "oklch(32% 0.08 162)",
+          "oklch(46% 0.12 162)",
+          "oklch(62% 0.15 162)",
+          "oklch(77% 0.15 162)",
+          "oklch(85% 0.11 162)",
+          "oklch(92% 0.06 162)",
+          "oklch(96% 0.02 162)"
+        ]
+      },
+      "btn-copied-ink-light": {
+        "role": "semantic",
+        "displayName": "Copied Ink (Light)",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(18% 0.002 164)",
+          "oklch(30% 0.002 164)",
+          "oklch(44% 0.002 164)",
+          "oklch(58% 0.002 164)",
+          "oklch(72% 0.002 164)",
+          "oklch(84% 0.002 164)",
+          "oklch(93% 0.001 164)",
+          "oklch(99% 0.000 164)"
+        ]
+      },
+      "btn-copied-ink-dark": {
+        "role": "semantic",
+        "displayName": "Emerald Ink (Dark)",
+        "canonical": "#091811",
+        "tonalRamp": [
+          "oklch(18% 0.02 158)",
+          "oklch(28% 0.03 158)",
+          "oklch(40% 0.04 158)",
+          "oklch(54% 0.04 158)",
+          "oklch(68% 0.03 158)",
+          "oklch(80% 0.02 158)",
+          "oklch(90% 0.01 158)",
+          "oklch(96% 0.005 158)"
+        ]
+      },
+      "semantic-danger-light": {
+        "role": "semantic",
+        "displayName": "Diagnostic Crimson (Light)",
+        "canonical": "#b91c1c",
+        "tonalRamp": [
+          "oklch(20% 0.06 25)",
+          "oklch(34% 0.12 25)",
+          "oklch(49% 0.18 25)",
+          "oklch(60% 0.19 25)",
+          "oklch(72% 0.16 25)",
+          "oklch(83% 0.11 25)",
+          "oklch(91% 0.06 25)",
+          "oklch(96% 0.02 25)"
+        ]
+      },
+      "semantic-danger-dark": {
+        "role": "semantic",
+        "displayName": "Diagnostic Coral (Dark)",
+        "canonical": "#f87171",
+        "tonalRamp": [
+          "oklch(22% 0.05 22)",
+          "oklch(34% 0.10 22)",
+          "oklch(48% 0.15 22)",
+          "oklch(62% 0.18 22)",
+          "oklch(71% 0.18 22)",
+          "oklch(82% 0.12 22)",
+          "oklch(90% 0.06 22)",
+          "oklch(96% 0.02 22)"
+        ]
+      },
+      "semantic-danger-text-dark": {
+        "role": "semantic",
+        "displayName": "Soft Coral (Dark)",
+        "canonical": "#fca5a5",
+        "tonalRamp": [
+          "oklch(22% 0.04 20)",
+          "oklch(34% 0.08 20)",
+          "oklch(48% 0.11 20)",
+          "oklch(64% 0.12 20)",
+          "oklch(79% 0.11 20)",
+          "oklch(87% 0.08 20)",
+          "oklch(93% 0.04 20)",
+          "oklch(97% 0.02 20)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page title (UUID Generator) in the workbench header; scales from 1.875rem on mobile to 2.25rem at sm."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Active workspace panel headings (Single UUID, Bulk Generator, Validator & Decoder, UUID Standards & Anatomy)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Subheadings inside the UUID Standards comparison and 128-bit anatomy section."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Workbench intro copy, specification paragraphs capped at 65ch-70ch, and primary action labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, ThemeToggle labels, metadata captions, option pills, export actions, and footer attribution."
+      },
+      "mono-focal": {
+        "displayName": "Mono Focal",
+        "purpose": "Hero click-to-copy UUID readout in the Single Generator using tabular numerals."
+      },
+      "mono-data": {
+        "displayName": "Mono Data",
+        "purpose": "Bulk UUID rows, row indices, validator inputs, decoded timestamps, and RFC bit-anatomy blocks."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "duration-color-transition",
+        "value": "150ms",
+        "purpose": "Color, background, and border transitions across body theme switches, buttons, tabs, and interactive rows."
+      },
+      {
+        "name": "duration-icon-rotate",
+        "value": "200ms",
+        "purpose": "180deg icon spin on the Regenerate UUID button."
+      },
+      {
+        "name": "scale-press-compact",
+        "value": "scale(0.98)",
+        "purpose": "Tactile active press feedback on standard primary and secondary buttons."
+      },
+      {
+        "name": "scale-press-wide",
+        "value": "scale(0.99)",
+        "purpose": "Subtle active press feedback on the full-width bulk generate submit button."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast Signal Yellow primary CTA used for copying the single UUID and submitting bulk generation.",
+      "html": "<div class=\"ds-btn-row\"><button type=\"button\" class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg><span>Copy UUID</span></button><button type=\"button\" class=\"ds-btn-primary ds-btn-primary-copied\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>Copied</span></button></div>",
+      "css": ".ds-btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 8px; padding: 10px 16px; background: var(--accent-yellow, #f5c518); color: var(--accent-ink, #11110e); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, transform 100ms ease; } .ds-btn-primary:hover { background: var(--accent-yellow-hover, #ffd43b); } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent-text, #f5c518); outline-offset: 2px; } .ds-btn-primary-copied { background: var(--btn-copied-bg, #34d399); color: var(--btn-copied-ink, #091811); } .ds-btn-primary-copied:hover { background: var(--btn-copied-bg, #34d399); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Low-glare secondary control button with strong hairline border for Regenerate and Copy All actions.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/></svg><span>Regenerate</span></button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; border: 1px solid var(--border-strong, #3e3c32); background: var(--btn-secondary-bg, #22211b); color: var(--text-primary, #f4f2eb); padding: 10px 16px; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 150ms ease, transform 100ms ease; } .ds-btn-secondary:hover { background: var(--btn-secondary-hover, #2a2820); } .ds-btn-secondary:hover svg { transform: rotate(90deg); transition: transform 200ms ease; } .ds-btn-secondary:active { transform: scale(0.98); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent-text, #f5c518); outline-offset: 2px; }"
+    },
+    {
+      "name": "Export & Destructive Action Bar",
+      "kind": "button",
+      "refersTo": "button-destructive",
+      "description": "Compact utility export buttons (TXT/JSON/CSV) paired with the tinted danger Clear action.",
+      "html": "<div class=\"ds-action-bar\"><button type=\"button\" class=\"ds-btn-utility\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--accent-text, #f5c518)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"/></svg><span>TXT</span></button><button type=\"button\" class=\"ds-btn-destructive\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/></svg><span>Clear</span></button></div>",
+      "css": ".ds-action-bar { display: flex; gap: 8px; align-items: center; } .ds-btn-utility { display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; border: 1px solid var(--border-hairline, #2b2a24); background: var(--bg-elevated, #1d1c17); color: var(--text-secondary, #a8a496); padding: 6px 10px; font-size: 0.75rem; font-weight: 500; cursor: pointer; transition: border-color 150ms ease, color 150ms ease; } .ds-btn-utility:hover { border-color: var(--border-strong, #3e3c32); color: var(--text-primary, #f4f2eb); } .ds-btn-utility:focus-visible { outline: 2px solid var(--accent-text, #f5c518); outline-offset: 2px; } .ds-btn-destructive { display: inline-flex; align-items: center; gap: 4px; border-radius: 8px; border: 1px solid var(--semantic-danger-border, rgba(248, 113, 113, 0.25)); background: var(--semantic-danger-bg, rgba(248, 113, 113, 0.1)); color: var(--semantic-danger-text, #fca5a5); padding: 6px 10px; font-size: 0.75rem; font-weight: 500; cursor: pointer; transition: opacity 150ms ease; } .ds-btn-destructive:hover { opacity: 0.85; } .ds-btn-destructive:focus-visible { outline: 2px solid var(--accent-text, #f5c518); outline-offset: 2px; }"
+    },
+    {
+      "name": "Theme Switcher",
+      "kind": "nav",
+      "refersTo": "theme-toggle",
+      "description": "Header segmented theme control switching between System, Light, and Dark modes with Signal Yellow active highlight.",
+      "html": "<div role=\"group\" aria-label=\"Theme preference\" class=\"ds-theme-toggle\"><button type=\"button\" aria-pressed=\"true\" class=\"ds-theme-btn ds-theme-btn-active\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/></svg><span>System</span></button><button type=\"button\" aria-pressed=\"false\" class=\"ds-theme-btn\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/></svg><span>Light</span></button><button type=\"button\" aria-pressed=\"false\" class=\"ds-theme-btn\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg><span>Dark</span></button></div>",
+      "css": ".ds-theme-toggle { display: inline-flex; align-items: center; border-radius: 8px; border: 1px solid var(--border-hairline, #2b2a24); background: var(--bg-inset, #12120f); padding: 2px; } .ds-theme-btn { display: inline-flex; align-items: center; gap: 6px; border: none; border-radius: 6px; background: transparent; color: var(--text-secondary, #a8a496); padding: 4px 8px; font-size: 0.75rem; font-weight: 500; cursor: pointer; transition: color 150ms ease, background-color 150ms ease; } .ds-theme-btn:hover { color: var(--text-primary, #f4f2eb); } .ds-theme-btn:focus-visible { outline: 2px solid var(--accent-text, #f5c518); outline-offset: 2px; } .ds-theme-btn-active { background: var(--accent-yellow, #f5c518); color: var(--accent-ink, #11110e); font-weight: 600; } .ds-theme-btn-active:hover { color: var(--accent-ink, #11110e); }"
+    },
+    {
+      "name": "Workbench Tab Navigation",
+      "kind": "nav",
+      "refersTo": "tab-item",
+      "description": "Single-row horizontal tablist isolating one workbench mode at a time with a 2px Signal Yellow active underline.",
+      "html": "<div role=\"tablist\" aria-label=\"UUID workbench modes\" class=\"ds-tablist\"><button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"ds-tab ds-tab-active\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/></svg><span>Single</span><span class=\"ds-tab-indicator\" aria-hidden=\"true\"></span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-tab\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\"/><path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\"/><path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\"/></svg><span>Bulk</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-tab ds-tab-end\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z\"/><path d=\"M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z\"/></svg><span>Standards</span></button></div>",
+      "css": ".ds-tablist { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; overflow-x: auto; white-space: nowrap; border-bottom: 1px solid var(--border-hairline, #2b2a24); } .ds-tab { position: relative; display: inline-flex; flex-shrink: 0; align-items: center; gap: 8px; border: none; background: transparent; padding: 12px 14px; font-size: 0.875rem; font-weight: 500; color: var(--text-secondary, #a8a496); cursor: pointer; transition: color 150ms ease; } .ds-tab:hover { color: var(--text-primary, #f4f2eb); } .ds-tab:focus-visible { outline: 2px solid var(--accent-text, #f5c518); outline-offset: -2px; } .ds-tab-active { color: var(--accent-text, #f5c518); } .ds-tab-active:hover { color: var(--accent-text, #f5c518); } .ds-tab-indicator { position: absolute; right: 0; bottom: 0; left: 0; height: 2px; background: var(--accent-yellow, #f5c518); } .ds-tab-end { margin-left: auto; }"
+    },
+    {
+      "name": "Workspace Panel Card",
+      "kind": "card",
+      "refersTo": "card-panel",
+      "description": "Outer flat tool surface container with 1px hairline border and internal hairline subsection dividers.",
+      "html": "<section class=\"ds-panel\"><div class=\"ds-panel-header\"><h2 class=\"ds-panel-title\">Single UUID</h2><span class=\"ds-panel-caption\">RFC 4122 &amp; RFC 9562</span></div><div class=\"ds-panel-divider\"><p class=\"ds-panel-meta\">Step luminance across semantic surface variables with 1px hairline rules.</p></div></section>",
+      "css": ".ds-panel { width: 100%; border-radius: 16px; border: 1px solid var(--border-hairline, #2b2a24); background: var(--bg-surface, #161613); padding: 24px; } .ds-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .ds-panel-title { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.025em; color: var(--text-primary, #f4f2eb); } .ds-panel-caption { font-size: 0.75rem; color: var(--text-muted, #8d897c); } .ds-panel-divider { margin-top: 24px; border-top: 1px solid var(--border-hairline, #2b2a24); padding-top: 20px; } .ds-panel-meta { margin: 0; font-size: 0.75rem; line-height: 1.6; color: var(--text-secondary, #a8a496); }"
+    },
+    {
+      "name": "Focal UUID Readout",
+      "kind": "custom",
+      "refersTo": "readout-focal",
+      "description": "Elevated click-to-copy monospace readout box framing the generated UUID with tabular numerals.",
+      "html": "<div class=\"ds-focal-well\"><div role=\"button\" tabindex=\"0\" class=\"ds-focal-uuid\">018f6f59-7f52-70b9-9e8c-8f92bd33e210</div></div>",
+      "css": ".ds-focal-well { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-radius: 12px; border: 1px solid var(--border-hairline, #2b2a24); background: var(--bg-elevated, #1d1c17); padding: 20px 24px; } .ds-focal-uuid { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; color: var(--text-primary, #f4f2eb); cursor: pointer; user-select: all; word-break: break-all; transition: color 150ms ease; border-radius: 4px; } .ds-focal-uuid:hover { color: var(--accent-text, #f5c518); } .ds-focal-uuid:focus-visible { outline: 2px solid var(--accent-text, #f5c518); outline-offset: 2px; }"
+    },
+    {
+      "name": "Validator Text Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Monospace UUID input field using Elevated surface, Strong Border stroke, and accessible accent focus state.",
+      "html": "<div class=\"ds-field-wrap\"><label for=\"ds-uuid-input\" class=\"ds-field-label\">UUID or GUID string</label><input id=\"ds-uuid-input\" type=\"text\" class=\"ds-input\" value=\"018f6f59-7f52-70b9-9e8c-8f92bd33e210\" placeholder=\"e.g. 018f6f59-7f52-70b9-9e8c-8f92bd33e210\" /></div>",
+      "css": ".ds-field-wrap { display: flex; flex-direction: column; gap: 8px; } .ds-field-label { font-size: 0.75rem; font-weight: 500; color: var(--text-secondary, #a8a496); } .ds-input { width: 100%; border-radius: 12px; border: 1px solid var(--border-strong, #3e3c32); background: var(--bg-elevated, #1d1c17); padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size: 0.875rem; color: var(--text-primary, #f4f2eb); caret-color: var(--accent-text, #f5c518); transition: border-color 150ms ease; } .ds-input::placeholder { color: var(--text-muted, #8d897c); } .ds-input:focus { border-color: var(--accent-text, #f5c518); outline: none; } .ds-input:focus-visible { outline: 1px solid var(--accent-text, #f5c518); outline-offset: 0; }"
+    },
+    {
+      "name": "Segmented Toggle & Enclosure Chips",
+      "kind": "chip",
+      "refersTo": "chip-option",
+      "description": "Recessed binary toggle tracks and bordered enclosure filter pills with Signal Yellow active highlights.",
+      "html": "<div class=\"ds-chip-demo\"><div role=\"group\" class=\"ds-seg-track\"><button type=\"button\" aria-pressed=\"true\" class=\"ds-seg-btn ds-seg-active\">Yes</button><button type=\"button\" aria-pressed=\"false\" class=\"ds-seg-btn\">No</button></div><div role=\"group\" class=\"ds-pill-row\"><button type=\"button\" aria-pressed=\"true\" class=\"ds-pill ds-pill-active\">None</button><button type=\"button\" aria-pressed=\"false\" class=\"ds-pill\">{...}</button><button type=\"button\" aria-pressed=\"false\" class=\"ds-pill\">urn:uuid:</button></div></div>",
+      "css": ".ds-chip-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; } .ds-seg-track { display: inline-flex; border-radius: 8px; border: 1px solid var(--border-hairline, #2b2a24); background: var(--bg-inset, #12120f); padding: 2px; } .ds-seg-btn { border: none; border-radius: 6px; padding: 4px 10px; font-size: 0.75rem; font-weight: 500; background: transparent; color: var(--text-secondary, #a8a496); cursor: pointer; transition: color 150ms ease, background-color 150ms ease; } .ds-seg-btn:hover { color: var(--text-primary, #f4f2eb); } .ds-seg-btn:focus-visible { outline: 2px solid var(--accent-text, #f5c518); outline-offset: 2px; } .ds-seg-active { background: var(--accent-yellow, #f5c518); color: var(--accent-ink, #11110e); font-weight: 600; } .ds-seg-active:hover { color: var(--accent-ink, #11110e); } .ds-pill-row { display: flex; flex-wrap: wrap; gap: 6px; } .ds-pill { border-radius: 6px; border: 1px solid var(--border-hairline, #2b2a24); background: var(--bg-inset, #12120f); color: var(--text-secondary, #a8a496); padding: 4px 10px; font-size: 0.75rem; font-weight: 500; cursor: pointer; transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease; } .ds-pill:hover { border-color: var(--border-strong, #3e3c32); color: var(--text-primary, #f4f2eb); } .ds-pill:focus-visible { outline: 2px solid var(--accent-text, #f5c518); outline-offset: 2px; } .ds-pill-active { border-color: var(--accent-yellow, #f5c518); background: var(--accent-soft-bg, rgba(245, 197, 24, 0.12)); color: var(--accent-text, #f5c518); }"
+    },
+    {
+      "name": "Bulk UUID Row Card",
+      "kind": "card",
+      "refersTo": "uuid-row-item",
+      "description": "Compact indexed row item in the bulk grid with hover accent border and single-item copy button.",
+      "html": "<div class=\"ds-uuid-row\"><span class=\"ds-uuid-idx\">01</span><span role=\"button\" tabindex=\"0\" class=\"ds-uuid-val\">018f6f59-7f52-70b9-9e8c-8f92bd33e210</span><button type=\"button\" aria-label=\"Copy UUID\" class=\"ds-uuid-copy\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg></button></div>",
+      "css": ".ds-uuid-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-radius: 8px; border: 1px solid var(--border-hairline, #2b2a24); background: var(--bg-elevated, #1d1c17); padding: 10px 12px; transition: border-color 150ms ease; } .ds-uuid-row:hover { border-color: var(--accent-border-soft, rgba(245, 197, 24, 0.35)); } .ds-uuid-idx { flex-shrink: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.6875rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text-muted, #8d897c); } .ds-uuid-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem; color: var(--text-primary, #f4f2eb); cursor: pointer; user-select: all; transition: color 150ms ease; border-radius: 4px; } .ds-uuid-row:hover .ds-uuid-val { color: var(--accent-text, #f5c518); } .ds-uuid-val:focus-visible { outline: 1px solid var(--accent-text, #f5c518); outline-offset: 2px; } .ds-uuid-copy { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex-shrink: 0; border-radius: 6px; border: 1px solid var(--border-hairline, #2b2a24); background: var(--bg-surface, #161613); color: var(--text-secondary, #a8a496); cursor: pointer; transition: border-color 150ms ease, color 150ms ease; } .ds-uuid-copy:hover { border-color: var(--border-strong, #3e3c32); color: var(--text-primary, #f4f2eb); } .ds-uuid-copy:focus-visible { outline: 2px solid var(--accent-text, #f5c518); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Obsidian & Warm Paper Workbench",
+    "overview": "UUID Generator is a focused, single-pane developer utility designed to sit comfortably beside either a dark-mode IDE or a sunlit daytime workspace. Driven by CSS custom properties across `:root` (Light) and `html.dark` (Dark) and controlled by a persistent `System` / `Light` / `Dark` header toggle (defaulting to `System` via `prefers-color-scheme`), the interface switches cleanly between four dedicated modes—Single, Bulk, Validate & Decode, and Standards—so only the active tool occupies the viewport.\n\nThe aesthetic rejects ambient blurs, pulsing status pills, multi-hue gradients, and uppercase eyebrow kickers in favor of warm-toned neutral surfaces (`#0e0e0c`–`#22211b` in Dark; `#f7f5ef`–`#ffffff` in Light), `1px` hairline dividers, and a single high-contrast signal yellow accent (`#f5c518` / `#eab308`, paired with `#8f6500` accessible accent text in Light mode). Every surface, browser scrollbar, selection highlight, text caret, toast notification, and focus indicator adapts seamlessly via CSS variables while keeping hexadecimal output legible and keyboard-first.",
+    "keyCharacteristics": [
+      "Adaptive warm obsidian (`html.dark`) and warm alabaster paper (`:root`) grounds anchored by one signal yellow action accent.",
+      "System-aware `System` / `Light` / `Dark` theme preference with pre-hydration DOM class injection (`uuid-generator-theme`) and `150ms` body theme transitions.",
+      "Single-pane tabbed workbench architecture that isolates one workflow at a time.",
+      "Zero drop shadows; hierarchy relies strictly on stepped surface tones and `1px` hairline rules.",
+      "Tabular monospace output (`tabular-nums`) for jitter-free UUID scanning and bulk comparison."
+    ],
+    "rules": [
+      {
+        "name": "The Signal-Only Accent Rule",
+        "body": "Reserve Signal Yellow (`--accent-yellow` / `--accent-text`) strictly for primary actions, active states, decoded timestamps, focus rings, and selection—never apply secondary brand hues or decorative gradients.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Neutral Grounding Rule",
+        "body": "Step every background and hairline through warm-tinted obsidian (`#0e0e0c`–`#2a2820`) in Dark mode and warm paper (`#f7f5ef`–`#ffffff`) in Light mode, consuming CSS variables everywhere rather than hardcoded hex values or cool grays.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Always pair dynamic hexadecimal UUIDs, row indices, preset counts, millisecond timings, and decoded timestamps with `tabular-nums` so live updates never cause horizontal layout shift.",
+        "section": "typography"
+      },
+      {
+        "name": "The Readable Line-Measure Rule",
+        "body": "Cap explanatory paragraphs and validation errors at `65ch–70ch` (`max-w-[65ch]` / `max-w-[70ch]`) so dense technical copy remains comfortable to scan.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Tonal Layering Rule",
+        "body": "Establish hierarchy solely by stepping background luminance across semantic surface variables and pairing containers with `1px` hairline strokes (`--border-hairline` or `--border-strong`)—never add drop shadows or blurred ambient glow layers.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do isolate one primary workflow per tab (`Single`, `Bulk`, `Validate & Decode`, `Standards`) so the active tool stays visible without scrolling past stacked sections.",
+      "Do enforce **The Signal-Only Accent Rule** by using `--accent-yellow` / `--accent-text` strictly for primary actions, active states, decoded timestamps, focus indicators, and selection.",
+      "Do consume the `:root` / `html.dark` CSS custom properties across all components so `System`, `Light`, and `Dark` theme switches stay consistent without hardcoded hex literals.",
+      "Do apply `tabular-nums` and monospace stacks to every UUID, row number, quantity, timing readout, and decoded timestamp.",
+      "Do convey depth with **The Flat Tonal Layering Rule** (`--bg-canvas` -> `--bg-inset` -> `--bg-surface` -> `--bg-elevated` -> `--btn-secondary-bg`) and `1px` `--border-hairline` / `--border-strong` strokes.",
+      "Do maintain clear `var(--accent-text)` `:focus-visible` indicators (`2px` outline on interactive controls/regions, `1px` ring + border shift on text inputs) and render pre-hydration `—` placeholders to prevent layout shift."
+    ],
+    "donts": [
+      "Don't hardcode theme hex values in TSX components; define mode pairs under `:root` and `html.dark` in `app/globals.css`.",
+      "Don't add drop shadows, frosted glass backdrops, ambient blurs, or pulsing hero badges to cards or buttons.",
+      "Don't introduce secondary brand accents, AI-purple hues, or gradient text treatments.",
+      "Don't suppress `:focus-visible` outlines (`focus:outline-none`) without providing an explicit `var(--accent-text)` `focus-visible:ring-*` indicator.",
+      "Don't place uppercase eyebrow kickers above section titles or expand scope beyond RFC 4122 / RFC 9562 UUID workflows."
+    ]
+  }
+}

@@ -2,15 +2,7 @@
 
 import { useState, useMemo, type FormEvent, type FC } from 'react';
 import { toast } from 'sonner';
-import {
-  Copy,
-  Check,
-  Download,
-  FileCode,
-  FileSpreadsheet,
-  Trash2,
-  Search,
-} from 'lucide-react';
+import { Copy, Check, Download, FileCode, FileSpreadsheet, Trash2, Search } from 'lucide-react';
 
 import UuidContainer from './UuidContainer';
 import {
@@ -177,14 +169,14 @@ const GenerateMultipleUUID: FC = () => {
     <section
       id="bulk-uuid-section"
       aria-labelledby="bulk-uuid-heading"
-      className="w-full rounded-2xl border border-[#2b2a24] bg-[#161613] p-6 sm:p-8"
+      className="w-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8"
     >
       {/* Header */}
       <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
-        <h2 id="bulk-uuid-heading" className="text-xl font-semibold tracking-tight text-[#f4f2eb]">
+        <h2 id="bulk-uuid-heading" className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
           Bulk Generator
         </h2>
-        <span className="text-xs text-[#8d897c]">Generate 1 to 500 at once</span>
+        <span className="text-xs text-[var(--text-muted)]">Generate 1 to 500 at once</span>
       </div>
 
       {/* Controls */}
@@ -192,7 +184,7 @@ const GenerateMultipleUUID: FC = () => {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {/* Version */}
           <div>
-            <span id="bulk-version-label" className="text-xs font-medium text-[#a8a496]">
+            <span id="bulk-version-label" className="text-xs font-medium text-[var(--text-secondary)]">
               Version
             </span>
             <div role="group" aria-labelledby="bulk-version-label" className="mt-2.5 grid grid-cols-3 gap-2">
@@ -208,8 +200,8 @@ const GenerateMultipleUUID: FC = () => {
                     onClick={() => setSelectedVersion(ver.id)}
                     className={`cursor-pointer rounded-lg border px-2.5 py-2.5 text-center text-xs font-medium transition-colors ${
                       isSelected
-                        ? 'border-[#f5c518] bg-[#f5c518]/10 font-semibold text-[#f5c518]'
-                        : 'border-[#2b2a24] bg-[#12120f] text-[#a8a496] hover:border-[#3e3c32] hover:text-[#f4f2eb]'
+                        ? 'border-[var(--accent-yellow)] bg-[var(--accent-soft-bg)] font-semibold text-[var(--accent-text)]'
+                        : 'border-[var(--border-hairline)] bg-[var(--bg-inset)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     {ver.label}
@@ -222,10 +214,12 @@ const GenerateMultipleUUID: FC = () => {
           {/* Quantity */}
           <div>
             <div className="flex items-center justify-between">
-              <label htmlFor="count-input" className="text-xs font-medium text-[#a8a496]">
+              <label htmlFor="count-input" className="text-xs font-medium text-[var(--text-secondary)]">
                 Quantity (1–500)
               </label>
-              <span className="font-mono text-xs font-semibold text-[#f5c518] tabular-nums">{count} UUIDs</span>
+              <span className="font-mono text-xs font-semibold text-[var(--accent-text)] tabular-nums">
+                {count} UUIDs
+              </span>
             </div>
 
             <div className="mt-2.5 flex flex-wrap items-center gap-2">
@@ -240,8 +234,8 @@ const GenerateMultipleUUID: FC = () => {
                     onClick={() => setCount(preset)}
                     className={`cursor-pointer rounded-lg border px-2.5 py-2 font-mono text-xs font-medium tabular-nums transition-colors ${
                       count === preset
-                        ? 'border-[#f5c518] bg-[#f5c518] font-semibold text-[#11110e]'
-                        : 'border-[#2b2a24] bg-[#12120f] text-[#a8a496] hover:border-[#3e3c32] hover:text-[#f4f2eb]'
+                        ? 'border-[var(--accent-yellow)] bg-[var(--accent-yellow)] font-semibold text-[var(--accent-ink)]'
+                        : 'border-[var(--border-hairline)] bg-[var(--bg-inset)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     {preset}
@@ -265,15 +259,15 @@ const GenerateMultipleUUID: FC = () => {
                 }}
                 placeholder="Count"
                 aria-label="Quantity of UUIDs to generate (between 1 and 500)"
-                className="w-20 rounded-lg border border-[#3e3c32] bg-[#1d1c17] px-3 py-1.5 text-center font-mono text-sm font-semibold text-[#f4f2eb] tabular-nums placeholder:text-[#8d897c] focus:border-[#f5c518] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#f5c518]"
+                className="w-20 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 text-center font-mono text-sm font-semibold text-[var(--text-primary)] tabular-nums placeholder:text-[var(--text-muted)] focus:border-[var(--accent-text)] focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-text)]"
               />
             </div>
           </div>
         </div>
 
         {/* Formatting Row */}
-        <div className="border-t border-[#2b2a24] pt-6">
-          <span id="bulk-format-options-title" className="text-xs font-medium text-[#a8a496]">
+        <div className="border-t border-[var(--border-hairline)] pt-6">
+          <span id="bulk-format-options-title" className="text-xs font-medium text-[var(--text-secondary)]">
             Formatting
           </span>
 
@@ -284,13 +278,13 @@ const GenerateMultipleUUID: FC = () => {
           >
             {/* Hyphens */}
             <div className="flex items-center gap-2.5">
-              <span id="hyphen-label-bulk" className="text-xs text-[#a8a496]">
+              <span id="hyphen-label-bulk" className="text-xs text-[var(--text-secondary)]">
                 Hyphens
               </span>
               <div
                 role="group"
                 aria-labelledby="hyphen-label-bulk"
-                className="inline-flex rounded-lg border border-[#2b2a24] bg-[#12120f] p-0.5"
+                className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-0.5"
               >
                 <button
                   type="button"
@@ -298,7 +292,9 @@ const GenerateMultipleUUID: FC = () => {
                   aria-pressed={hasHyphens}
                   aria-label="Include hyphens in bulk UUIDs"
                   className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-                    hasHyphens ? 'bg-[#f5c518] font-semibold text-[#11110e]' : 'text-[#a8a496] hover:text-[#f4f2eb]'
+                    hasHyphens
+                      ? 'bg-[var(--accent-yellow)] font-semibold text-[var(--accent-ink)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   Yes
@@ -309,7 +305,9 @@ const GenerateMultipleUUID: FC = () => {
                   aria-pressed={!hasHyphens}
                   aria-label="Remove hyphens from bulk UUIDs"
                   className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-                    !hasHyphens ? 'bg-[#f5c518] font-semibold text-[#11110e]' : 'text-[#a8a496] hover:text-[#f4f2eb]'
+                    !hasHyphens
+                      ? 'bg-[var(--accent-yellow)] font-semibold text-[var(--accent-ink)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   No
@@ -319,13 +317,13 @@ const GenerateMultipleUUID: FC = () => {
 
             {/* Casing */}
             <div className="flex items-center gap-2.5">
-              <span id="casing-label-bulk" className="text-xs text-[#a8a496]">
+              <span id="casing-label-bulk" className="text-xs text-[var(--text-secondary)]">
                 Casing
               </span>
               <div
                 role="group"
                 aria-labelledby="casing-label-bulk"
-                className="inline-flex rounded-lg border border-[#2b2a24] bg-[#12120f] p-0.5"
+                className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-0.5"
               >
                 <button
                   type="button"
@@ -334,8 +332,8 @@ const GenerateMultipleUUID: FC = () => {
                   aria-label="Lowercase format"
                   className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                     caseType === 'lower'
-                      ? 'bg-[#f5c518] font-semibold text-[#11110e]'
-                      : 'text-[#a8a496] hover:text-[#f4f2eb]'
+                      ? 'bg-[var(--accent-yellow)] font-semibold text-[var(--accent-ink)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   lower
@@ -347,8 +345,8 @@ const GenerateMultipleUUID: FC = () => {
                   aria-label="Uppercase format"
                   className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                     caseType === 'upper'
-                      ? 'bg-[#f5c518] font-semibold text-[#11110e]'
-                      : 'text-[#a8a496] hover:text-[#f4f2eb]'
+                      ? 'bg-[var(--accent-yellow)] font-semibold text-[var(--accent-ink)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   UPPER
@@ -358,7 +356,7 @@ const GenerateMultipleUUID: FC = () => {
 
             {/* Enclosure */}
             <div className="flex items-center gap-2.5">
-              <span id="enclosure-label-bulk" className="text-xs text-[#a8a496]">
+              <span id="enclosure-label-bulk" className="text-xs text-[var(--text-secondary)]">
                 Enclosure
               </span>
               <div role="group" aria-labelledby="enclosure-label-bulk" className="flex flex-wrap items-center gap-1.5">
@@ -371,8 +369,8 @@ const GenerateMultipleUUID: FC = () => {
                     aria-label={`Enclosure format: ${enc.label}`}
                     className={`cursor-pointer rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
                       enclosure === enc.id
-                        ? 'border-[#f5c518] bg-[#f5c518]/15 text-[#f5c518]'
-                        : 'border-[#2b2a24] bg-[#12120f] text-[#a8a496] hover:border-[#3e3c32] hover:text-[#f4f2eb]'
+                        ? 'border-[var(--accent-yellow)] bg-[var(--accent-soft-bg)] text-[var(--accent-text)]'
+                        : 'border-[var(--border-hairline)] bg-[var(--bg-inset)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     {enc.label}
@@ -389,7 +387,7 @@ const GenerateMultipleUUID: FC = () => {
             id="btn-generate-bulk-uuids"
             type="submit"
             aria-label={`Generate ${count} ${selectedVersion.toUpperCase()} UUIDs`}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#f5c518] py-3 text-sm font-semibold text-[#11110e] transition-colors duration-150 hover:bg-[#ffd43b] active:scale-[0.99] sm:text-base"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--accent-yellow)] py-3 text-sm font-semibold text-[var(--accent-ink)] transition-colors duration-150 hover:bg-[var(--accent-yellow-hover)] active:scale-[0.99] sm:text-base"
           >
             <span>
               Generate {count} {selectedVersion.toUpperCase()} UUIDs
@@ -400,15 +398,15 @@ const GenerateMultipleUUID: FC = () => {
 
       {/* Results Section or Calm Empty Prompt */}
       {formattedUuids.length > 0 ? (
-        <div className="mt-8 border-t border-[#2b2a24] pt-6">
+        <div className="mt-8 border-t border-[var(--border-hairline)] pt-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-xs font-semibold text-[#f5c518] tabular-nums">
+              <span className="font-mono text-xs font-semibold text-[var(--accent-text)] tabular-nums">
                 {formattedUuids.length} generated
               </span>
               {generationTimeMs !== null && (
-                <span className="text-xs text-[#8d897c] tabular-nums">
-                  in <span className="font-mono text-[#a8a496]">{generationTimeMs}ms</span>
+                <span className="text-xs text-[var(--text-muted)] tabular-nums">
+                  in <span className="font-mono text-[var(--text-secondary)]">{generationTimeMs}ms</span>
                 </span>
               )}
             </div>
@@ -417,7 +415,7 @@ const GenerateMultipleUUID: FC = () => {
               <div className="relative">
                 <Search
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#8d897c]"
+                  className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
                 />
                 <input
                   id="filter-uuids-input"
@@ -426,7 +424,7 @@ const GenerateMultipleUUID: FC = () => {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Filter UUIDs..."
                   aria-label="Filter generated UUIDs list"
-                  className="rounded-lg border border-[#3e3c32] bg-[#1d1c17] py-1.5 pr-3 pl-8 text-xs text-[#f4f2eb] placeholder:text-[#8d897c] focus:border-[#f5c518] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#f5c518]"
+                  className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] py-1.5 pr-3 pl-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-text)] focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-text)]"
                 />
               </div>
 
@@ -437,8 +435,8 @@ const GenerateMultipleUUID: FC = () => {
                 aria-label={copiedAll ? 'All UUIDs copied to clipboard' : 'Copy all UUIDs to clipboard'}
                 className={`flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   copiedAll
-                    ? 'border-[#34d399]/50 bg-[#34d399]/15 text-[#34d399]'
-                    : 'border-[#3e3c32] bg-[#22211b] text-[#f4f2eb] hover:border-[#595547] hover:bg-[#2a2820]'
+                    ? 'border-[var(--semantic-success-border)] bg-[var(--semantic-success-soft)] text-[var(--semantic-success)]'
+                    : 'border-[var(--border-strong)] bg-[var(--btn-secondary-bg)] text-[var(--text-primary)] hover:bg-[var(--btn-secondary-hover)]'
                 }`}
               >
                 {copiedAll ? (
@@ -455,9 +453,9 @@ const GenerateMultipleUUID: FC = () => {
                 onClick={handleDownloadTxt}
                 aria-label="Download generated UUIDs as TXT file"
                 title="Download as .txt"
-                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#2b2a24] bg-[#1d1c17] px-2.5 py-1.5 text-xs font-medium text-[#a8a496] transition-colors hover:border-[#3e3c32] hover:text-[#f4f2eb]"
+                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
               >
-                <Download aria-hidden="true" className="h-3.5 w-3.5 text-[#f5c518]" />
+                <Download aria-hidden="true" className="h-3.5 w-3.5 text-[var(--accent-text)]" />
                 <span>TXT</span>
               </button>
 
@@ -467,9 +465,9 @@ const GenerateMultipleUUID: FC = () => {
                 onClick={handleDownloadJson}
                 aria-label="Download generated UUIDs as JSON file"
                 title="Download as JSON array"
-                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#2b2a24] bg-[#1d1c17] px-2.5 py-1.5 text-xs font-medium text-[#a8a496] transition-colors hover:border-[#3e3c32] hover:text-[#f4f2eb]"
+                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
               >
-                <FileCode aria-hidden="true" className="h-3.5 w-3.5 text-[#f5c518]" />
+                <FileCode aria-hidden="true" className="h-3.5 w-3.5 text-[var(--accent-text)]" />
                 <span>JSON</span>
               </button>
 
@@ -479,9 +477,9 @@ const GenerateMultipleUUID: FC = () => {
                 onClick={handleDownloadCsv}
                 aria-label="Download generated UUIDs as CSV file"
                 title="Download as CSV"
-                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#2b2a24] bg-[#1d1c17] px-2.5 py-1.5 text-xs font-medium text-[#a8a496] transition-colors hover:border-[#3e3c32] hover:text-[#f4f2eb]"
+                className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
               >
-                <FileSpreadsheet aria-hidden="true" className="h-3.5 w-3.5 text-[#f5c518]" />
+                <FileSpreadsheet aria-hidden="true" className="h-3.5 w-3.5 text-[var(--accent-text)]" />
                 <span>CSV</span>
               </button>
 
@@ -491,7 +489,7 @@ const GenerateMultipleUUID: FC = () => {
                 onClick={handleClear}
                 aria-label="Clear all generated UUIDs"
                 title="Clear list"
-                className="flex cursor-pointer items-center gap-1 rounded-lg border border-[#f87171]/25 bg-[#f87171]/10 px-2.5 py-1.5 text-xs font-medium text-[#fca5a5] transition-colors hover:bg-[#f87171]/20"
+                className="flex cursor-pointer items-center gap-1 rounded-lg border border-[var(--semantic-danger-border)] bg-[var(--semantic-danger-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--semantic-danger-text)] transition-colors hover:opacity-85"
               >
                 <Trash2 aria-hidden="true" className="h-3.5 w-3.5" />
                 <span>Clear</span>
@@ -509,7 +507,7 @@ const GenerateMultipleUUID: FC = () => {
           </div>
         </div>
       ) : (
-        <div className="mt-7 border-t border-[#2b2a24] pt-6 text-center text-xs text-[#8d897c]">
+        <div className="mt-7 border-t border-[var(--border-hairline)] pt-6 text-center text-xs text-[var(--text-muted)]">
           Select a version and quantity above, then generate a batch to copy or export as TXT, JSON, or CSV.
         </div>
       )}
