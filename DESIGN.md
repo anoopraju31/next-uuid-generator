@@ -138,9 +138,8 @@ components:
   theme-toggle-active:
     backgroundColor: "{colors.accent-yellow-dark}"
     textColor: "{colors.accent-ink}"
-    typography: "{typography.label}"
     rounded: "{rounded.sm}"
-    padding: "4px 8px"
+    padding: "6px"
   tab-item:
     textColor: "{colors.text-secondary-dark}"
     typography: "{typography.body}"
@@ -187,13 +186,13 @@ components:
 
 **Creative North Star: "The Obsidian & Warm Paper Workbench"**
 
-UUID Generator is a focused, single-pane developer utility designed to sit comfortably beside either a dark-mode IDE or a sunlit daytime workspace. Driven by CSS custom properties across `:root` (Light) and `html.dark` (Dark) and controlled by a persistent `System` / `Light` / `Dark` header toggle (defaulting to `System` via `prefers-color-scheme`), the interface switches cleanly between four dedicated modes—Single, Bulk, Validate & Decode, and Standards—so only the active tool occupies the viewport.
+UUID Generator is a focused, single-pane developer utility designed to sit comfortably beside either a dark-mode IDE or a sunlit daytime workspace. Driven by CSS custom properties across `:root` (Light) and `html.dark` (Dark) and controlled by a persistent `Light` / `Dark` header toggle—which follows `(prefers-color-scheme: light)` automatically until an explicit user selection is saved—the interface switches cleanly between four dedicated modes—Single, Bulk, Validate & Decode, and Standards—so only the active tool occupies the viewport.
 
 The aesthetic rejects ambient blurs, pulsing status pills, multi-hue gradients, and uppercase eyebrow kickers in favor of warm-toned neutral surfaces (`#0e0e0c`–`#22211b` in Dark; `#f7f5ef`–`#ffffff` in Light), `1px` hairline dividers, and a single high-contrast signal yellow accent (`#f5c518` / `#eab308`, paired with `#8f6500` accessible accent text in Light mode). Every surface, browser scrollbar, selection highlight, text caret, toast notification, and focus indicator adapts seamlessly via CSS variables while keeping hexadecimal output legible and keyboard-first.
 
 **Key Characteristics:**
 - Adaptive warm obsidian (`html.dark`) and warm alabaster paper (`:root`) grounds anchored by one signal yellow action accent.
-- System-aware `System` / `Light` / `Dark` theme preference with pre-hydration DOM class injection (`uuid-generator-theme`) and `150ms` body theme transitions.
+- System-aware `Light` / `Dark` theme toggle with pre-hydration DOM class injection (`uuid-generator-theme`), live `prefers-color-scheme` fallback, and `150ms` body theme transitions.
 - Single-pane tabbed workbench architecture that isolates one workflow at a time.
 - Zero drop shadows; hierarchy relies strictly on stepped surface tones and `1px` hairline rules.
 - Tabular monospace output (`tabular-nums`) for jitter-free UUID scanning and bulk comparison.
@@ -254,7 +253,7 @@ An adaptive warm-neutral palette defined entirely via CSS custom properties (`:r
 
 The page centers a single-column flex container (`max-w-4xl` / `896px`) inside a full-height viewport (`min-h-screen flex-col justify-between`), keeping the footer anchored at the bottom (`mt-16` / `64px` top spacing, `32px` vertical padding). Main horizontal padding steps cleanly from `16px` on mobile to `24px` at `sm` (`640px`), while vertical padding steps from `40px` to `56px` at `md` (`768px`).
 
-The header pairs the `UUID Generator` title horizontally (`justify-between gap-4`) with the `ThemeToggle` control (`System` | `Light` | `Dark`), followed by the concise intro copy (`gap-2`). Below, the horizontal tab bar (`gap-6` above the active panel) keeps `Single`, `Bulk`, `Validate & Decode`, and right-aligned `Standards` (`sm:ml-auto`) on a single scrollable row (`flex-nowrap overflow-x-auto whitespace-nowrap`). Inside each panel (`p-6 sm:p-8` / `24px`–`32px`), subsections separate via `mt-7 border-t border-[var(--border-hairline)] pt-6` (`28px` margin, `1px` hairline, `24px` top padding). Responsive grids adapt from single-column stacks on mobile to `2`/`4` columns for version cards, `1`/`2`/`4` columns for single metadata, `1`/`2` columns for bulk controls, `1`/`2`/`3` columns for bulk UUID rows inside a `448px` (`max-h-112`) scrollable viewport, and `1`/`3` columns for validator diagnostics.
+The header pairs the `UUID Generator` title horizontally (`justify-between gap-4`) with the `ThemeToggle` control (`Light` | `Dark`), followed by the concise intro copy (`gap-2`). Below, the horizontal tab bar (`gap-6` above the active panel) keeps `Single`, `Bulk`, `Validate & Decode`, and right-aligned `Standards` (`sm:ml-auto`) on a single scrollable row (`flex-nowrap overflow-x-auto whitespace-nowrap`). Inside each panel (`p-6 sm:p-8` / `24px`–`32px`), subsections separate via `mt-7 border-t border-[var(--border-hairline)] pt-6` (`28px` margin, `1px` hairline, `24px` top padding). Responsive grids adapt from single-column stacks on mobile to `2`/`4` columns for version cards, `1`/`2`/`4` columns for single metadata, `1`/`2` columns for bulk controls, `1`/`2`/`3` columns for bulk UUID rows inside a `448px` (`max-h-112`) scrollable viewport, and `1`/`3` columns for validator diagnostics.
 
 ## Elevation & Depth
 
@@ -286,8 +285,8 @@ Controls combine flat `1px` borders, CSS-variable color adaptation, crisp state 
 - **Secondary / Utility / Destructive:** Secondary buttons (`Regenerate`, `Copy All`) pair `var(--btn-secondary-bg)` with a `1px` `var(--border-strong)` border and `var(--text-primary)`, shifting to `var(--btn-secondary-hover)` on hover (`Regenerate` rotates its icon `180deg` over `200ms`). Export buttons (`TXT`, `JSON`, `CSV`) pair `var(--bg-elevated)` with `var(--border-hairline)` and `var(--accent-text)` icons. Destructive `Clear` uses `var(--semantic-danger-bg)`, `var(--semantic-danger-border)`, and `var(--semantic-danger-text)` (`hover:opacity-85`).
 
 ### Theme Switcher (`ThemeToggle`)
-- **Style:** Recessed segmented 3-option group (`System` | `Light` | `Dark`) housed in a `8px`-rounded `var(--bg-inset)` track with `1px solid var(--border-hairline)` and `2px` (`p-0.5`) padding.
-- **State:** Each button (`6px` radius, `4px 8px` padding, `14px` icon + `hidden sm:inline` label) shows `var(--text-secondary)` at rest, brightens to `var(--text-primary)` on hover, and activates to solid `var(--accent-yellow)` with `600`-weight `var(--accent-ink)`.
+- **Style:** Recessed segmented 2-option icon toggle (`Light` | `Dark`) housed in an `8px`-rounded `var(--bg-inset)` track with `1px solid var(--border-hairline)` and `2px` (`p-0.5`) padding.
+- **State:** Each icon-only button (`6px` radius, `6px` / `p-1.5` padding, `16px` Sun/Moon icon, `aria-label` and `title` preserved) shows `var(--text-secondary)` at rest, brightens to `var(--text-primary)` on hover, and activates post-mount to solid `var(--accent-yellow)` with `var(--accent-ink)`. If no preference is stored, the active theme follows `(prefers-color-scheme: light)` (`light` vs `dark` fallback).
 
 ### Chips
 - **Style:** Enclosure pills, quick sample chips, and preset quantity buttons use `1px` `var(--border-hairline)` borders, `var(--bg-inset)` fills, `var(--text-secondary)` text, `6px` (`rounded-md`) or `8px` (`rounded-lg`) corners, and `4px 10px`–`8px 10px` padding.
@@ -317,7 +316,7 @@ A horizontally scrollable `8-4-4-4-12` flex strip (`gap-2`, `min-w-125`, `font-m
 ### Do:
 - **Do** isolate one primary workflow per tab (`Single`, `Bulk`, `Validate & Decode`, `Standards`) so the active tool stays visible without scrolling past stacked sections.
 - **Do** enforce **The Signal-Only Accent Rule** by using `--accent-yellow` / `--accent-text` strictly for primary actions, active states, decoded timestamps, focus indicators, and selection.
-- **Do** consume the `:root` / `html.dark` CSS custom properties across all components so `System`, `Light`, and `Dark` theme switches stay consistent without hardcoded hex literals.
+- **Do** consume the `:root` / `html.dark` CSS custom properties across all components so `Light` and `Dark` theme switches stay consistent without hardcoded hex literals.
 - **Do** apply `tabular-nums` and monospace stacks to every UUID, row number, quantity, timing readout, and decoded timestamp.
 - **Do** convey depth with **The Flat Tonal Layering Rule** (`--bg-canvas` -> `--bg-inset` -> `--bg-surface` -> `--bg-elevated` -> `--btn-secondary-bg`) and `1px` `--border-hairline` / `--border-strong` strokes.
 - **Do** maintain clear `var(--accent-text)` `:focus-visible` indicators (`2px` outline on interactive controls/regions, `1px` ring + border shift on text inputs) and render pre-hydration `—` placeholders to prevent layout shift.
