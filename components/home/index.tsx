@@ -1,6 +1,6 @@
 'use client';
 
-import { type FC } from 'react';
+import { useState, type FC, type KeyboardEvent } from 'react';
 import { Sparkles, Layers, SearchCode, BookOpen } from 'lucide-react';
 
 import GenerateSingleUUID from './GenerateSingleUUID';
@@ -8,105 +8,92 @@ import GenerateMultipleUUID from './GenerateMultipleUUID';
 import UuidInspector from './UuidInspector';
 import UuidReference from './UuidReference';
 
+type WorkspaceTab = 'single' | 'bulk' | 'inspector' | 'specs';
+
+const TABS: { id: WorkspaceTab; label: string; icon: typeof Sparkles; secondary?: boolean }[] = [
+  { id: 'single', label: 'Single', icon: Sparkles },
+  { id: 'bulk', label: 'Bulk', icon: Layers },
+  { id: 'inspector', label: 'Validate & Decode', icon: SearchCode },
+  { id: 'specs', label: 'Standards', icon: BookOpen, secondary: true },
+];
+
 const Home: FC = () => {
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>('single');
+
+  const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex: number | null = null;
+    if (e.key === 'ArrowRight') nextIndex = (index + 1) % TABS.length;
+    else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + TABS.length) % TABS.length;
+    else if (e.key === 'Home') nextIndex = 0;
+    else if (e.key === 'End') nextIndex = TABS.length - 1;
+
+    if (nextIndex !== null) {
+      e.preventDefault();
+      const nextTab = TABS[nextIndex];
+      setActiveTab(nextTab.id);
+      document.getElementById(`tab-${nextTab.id}`)?.focus();
     }
   };
 
   return (
-    <main className="relative flex w-full flex-col items-center gap-12 px-4 py-8 sm:px-6 md:gap-16 md:px-8 lg:py-16">
-      {/* Decorative ambient background lights */}
-      <div className="pointer-events-none fixed inset-0 -z-20 overflow-hidden">
-        <div className="absolute -top-40 left-1/2 h-125 w-200 -translate-x-1/2 rounded-full bg-linear-to-b from-indigo-600/15 via-purple-600/10 to-transparent blur-3xl" />
-        <div className="absolute top-1/3 -left-32 h-100 w-125 rounded-full bg-blue-600/10 blur-3xl" />
-        <div className="absolute -right-32 bottom-1/4 h-112.5 w-137.5 rounded-full bg-indigo-500/10 blur-3xl" />
-      </div>
-
-      {/* Top Hero Section */}
-      <header className="flex w-full max-w-4xl flex-col items-center text-center">
-        {/* Compliance & Status badge */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1.5 text-xs font-semibold text-indigo-300 shadow-sm backdrop-blur-md">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-indigo-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-indigo-500" />
-          </span>
-          <span>RFC 4122 & RFC 9562 Compliant</span>
-          <span className="text-slate-500">•</span>
-          <span className="text-slate-400">100% Client-Side</span>
-        </div>
-
-        {/* Title */}
-        <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl">
-          Online{' '}
-          <span className="bg-linear-to-r from-indigo-400 via-purple-300 to-cyan-400 bg-clip-text text-transparent">
-            UUID Generator
-          </span>
-        </h1>
-
-        {/* Subtitle */}
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base md:text-lg">
-          Generate cryptographically strong Version 4 (random) and modern Version 7 (time-ordered) UUIDs with zero
-          latency. Customize casings, hyphens, bulk exports, and inspect timestamp metadata.
+    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 px-4 py-10 sm:px-6 md:py-14">
+      <header className="flex flex-col gap-2">
+        <h1 className="text-3xl font-semibold tracking-[-0.03em] text-[#f4f2eb] sm:text-4xl">UUID Generator</h1>
+        <p className="max-w-[65ch] text-sm leading-relaxed text-[#a8a496] sm:text-base">
+          Generate cryptographically random v4 and time-ordered v7 UUIDs, export batches, or decode timestamps locally
+          in your browser.
         </p>
-
-        {/* Quick Navigation Pills */}
-        <nav aria-label="Quick section navigation" className="mt-7 flex flex-wrap items-center justify-center gap-2">
-          <button
-            type="button"
-            onClick={() => scrollTo('single-uuid-section')}
-            aria-label="Scroll to Single UUID Generator"
-            className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-300 backdrop-blur-md transition-all hover:border-indigo-500/50 hover:bg-slate-800 hover:text-white"
-          >
-            <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-indigo-400" />
-            <span>Single Generator</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollTo('bulk-uuid-section')}
-            aria-label="Scroll to Bulk UUID Generator"
-            className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-300 backdrop-blur-md transition-all hover:border-indigo-500/50 hover:bg-slate-800 hover:text-white"
-          >
-            <Layers aria-hidden="true" className="h-3.5 w-3.5 text-purple-400" />
-            <span>Bulk Generator</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollTo('inspector-section')}
-            aria-label="Scroll to UUID Validator & Decoder"
-            className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-300 backdrop-blur-md transition-all hover:border-indigo-500/50 hover:bg-slate-800 hover:text-white"
-          >
-            <SearchCode aria-hidden="true" className="h-3.5 w-3.5 text-cyan-400" />
-            <span>Validator & Decoder</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollTo('specs-section')}
-            aria-label="Scroll to Specifications & FAQ"
-            className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-300 backdrop-blur-md transition-all hover:border-indigo-500/50 hover:bg-slate-800 hover:text-white"
-          >
-            <BookOpen aria-hidden="true" className="h-3.5 w-3.5 text-amber-400" />
-            <span>Specifications & FAQ</span>
-          </button>
-        </nav>
       </header>
 
-      {/* 1. Single UUID Generator */}
-      <GenerateSingleUUID />
+      <div className="flex flex-col gap-6">
+        <div
+          role="tablist"
+          aria-label="UUID workbench modes"
+          className="flex flex-nowrap items-center gap-1 overflow-x-auto border-b border-[#2b2a24] whitespace-nowrap"
+        >
+          {TABS.map((tab, index) => {
+            const Icon = tab.icon;
+            const isSelected = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                id={`tab-${tab.id}`}
+                role="tab"
+                type="button"
+                aria-selected={isSelected}
+                aria-controls={`panel-${tab.id}`}
+                tabIndex={isSelected ? 0 : -1}
+                onClick={() => setActiveTab(tab.id)}
+                onKeyDown={(e) => handleTabKeyDown(e, index)}
+                className={`relative flex shrink-0 cursor-pointer items-center gap-2 px-2.5 py-3 text-sm font-medium transition-colors duration-150 sm:px-3.5 ${
+                  tab.secondary ? 'sm:ml-auto' : ''
+                } ${isSelected ? 'text-[#f5c518]' : 'text-[#a8a496] hover:text-[#f4f2eb]'}`}
+              >
+                <Icon aria-hidden="true" className="h-4 w-4" />
+                <span>{tab.label}</span>
+                {isSelected && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-0 bottom-0 left-0 h-0.5 bg-[#f5c518]"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
 
-      {/* 2. Bulk UUID Generator */}
-      <GenerateMultipleUUID />
-
-      {/* 3. UUID Inspector & Validator */}
-      <UuidInspector />
-
-      {/* 4. Specifications & Reference */}
-      <UuidReference />
+        <div
+          id={`panel-${activeTab}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${activeTab}`}
+          className="w-full"
+        >
+          {activeTab === 'single' && <GenerateSingleUUID />}
+          {activeTab === 'bulk' && <GenerateMultipleUUID />}
+          {activeTab === 'inspector' && <UuidInspector />}
+          {activeTab === 'specs' && <UuidReference />}
+        </div>
+      </div>
     </main>
   );
 };

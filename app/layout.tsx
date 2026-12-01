@@ -20,10 +20,21 @@ type RootLayoutProps = Readonly<{
 const RootLayout: FC<RootLayoutProps> = ({ children }) => {
   return (
     <html lang="en" className="dark">
-      <body className="flex min-h-screen flex-col justify-between bg-[#080a10] text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+      <body className="flex min-h-screen flex-col justify-between bg-[#0e0e0c] text-[#f4f2eb] antialiased selection:bg-[#f5c518] selection:text-[#11110e]">
         {children}
         <Footer />
-        <Toaster position="bottom-right" richColors theme="dark" closeButton />
+        <Toaster
+          position="bottom-right"
+          theme="dark"
+          closeButton
+          toastOptions={{
+            style: {
+              background: '#1d1c17',
+              border: '1px solid #3e3c32',
+              color: '#f4f2eb',
+            },
+          }}
+        />
       </body>
     </html>
   );
